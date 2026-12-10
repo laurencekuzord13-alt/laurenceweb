@@ -49,6 +49,12 @@ if (contactStatusElement && contactStatus) {
   contactStatusElement.textContent = messages[contactStatus] || '';
 }
 
+// FormSubmit doit connaître l’URL complète de la page de confirmation.
+document.querySelector('[data-formsubmit-next]')?.setAttribute(
+  'value',
+  new URL('message-envoye.php', window.location.href).href
+);
+
 // Navigation mobile simple
 document.querySelector('.menu')?.addEventListener('click', () => {
   const nav = document.querySelector('.topbar nav');
