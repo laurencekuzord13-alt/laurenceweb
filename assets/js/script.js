@@ -37,6 +37,18 @@ const updateBackgroundOnScroll = () => {
 window.addEventListener('scroll', updateBackgroundOnScroll, { passive: true });
 updateBackgroundOnScroll();
 
+// Message de confirmation du formulaire PHP après redirection.
+const contactStatus = new URLSearchParams(window.location.search).get('contact');
+const contactStatusElement = document.querySelector('.form-status');
+if (contactStatusElement && contactStatus) {
+  const messages = {
+    success: 'Merci, votre message a bien été envoyé.',
+    invalid: 'Merci de vérifier les informations du formulaire.',
+    error: 'Le message n’a pas pu être envoyé. Réessayez plus tard.'
+  };
+  contactStatusElement.textContent = messages[contactStatus] || '';
+}
+
 // Navigation mobile simple
 document.querySelector('.menu')?.addEventListener('click', () => {
   const nav = document.querySelector('.topbar nav');
