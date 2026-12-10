@@ -9,6 +9,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 function redirect(string $status): never
 {
+    if ($status === 'success') {
+        header('Location: ../message-envoye.php', true, 303);
+        exit;
+    }
+
     header("Location: ../index.html?contact={$status}#contact", true, 303);
     exit;
 }
