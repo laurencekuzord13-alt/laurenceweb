@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exercice Fetch API : afficher une image aléatoire de chien.">
+  <title>TP 1 — Dogs</title>
+  <link rel="stylesheet" href="assets/css/dogs.css">
+</head>
+<body>
+  <main class="dog-app">
+    <header>
+      <a class="back-link" href="index.html">← Portfolio</a>
+      <p class="eyebrow">AJAX · FETCH API</p>
+      <h1>TP 1 : <span>Dogs</span></h1>
+      <p>Une image aléatoire est récupérée depuis l’API Dog CEO.</p>
+    </header>
+
+    <section class="dog-card" aria-labelledby="dog-title">
+      <h2 id="dog-title">Un chien au hasard</h2>
+      <div class="dog-image-wrapper" aria-live="polite">
+        <img id="dog-image" alt="Un chien aléatoire sera affiché ici." hidden>
+        <p id="dog-message">Clique sur le bouton pour afficher un chien.</p>
+      </div>
+      <button id="dog-button" type="button">Afficher un chien !</button>
+    </section>
+  </main>
+  <script src="assets/js/dogs.js"></script>
+</body>
+</html>
